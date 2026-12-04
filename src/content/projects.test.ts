@@ -4,7 +4,7 @@ describe('project content module (OVL-C-001/E-001)', () => {
   it('exposes exactly six projects with identical schema and no imagery', () => {
     expect(PROJECTS).toHaveLength(6)
     for (const p of PROJECTS) {
-      expect(Object.keys(p).sort()).toEqual(['id','island','link','metrics','outcome','problem','stack','tagline','title'])
+      expect(Object.keys(p).sort()).toEqual(['id','link','metrics','outcome','problem','stack','tagline','title'])
       expect(p.problem.length).toBeGreaterThan(0)
       expect(p.metrics.length).toBeGreaterThan(0)
       expect(JSON.stringify(p).toLowerCase()).not.toMatch(/\.(png|jpe?g|webp|gif)/)

@@ -1,7 +1,6 @@
 export interface ProjectMetric { label: string; value: string }
 export interface Project {
   id: string
-  island: 'oss-ridge' | 'monument-valley'
   title: string
   tagline: string
   problem: string
@@ -13,7 +12,6 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 'harshal-mcp-proxy',
-    island: 'oss-ridge',
     title: 'harshal-mcp-proxy',
     tagline: 'One gateway instead of twelve MCP servers',
     problem: 'AI coding agents juggle a dozen Model Context Protocol servers, burning tokens and setup time on every session.',
@@ -29,7 +27,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'code-intel-mcp',
-    island: 'oss-ridge',
     title: 'code-intel-mcp',
     tagline: 'Code intelligence as an agent tool',
     problem: 'Agents read repositories blind — no structural map, no symbol graph, just raw text.',
@@ -43,7 +40,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'repeato',
-    island: 'monument-valley',
     title: 'Repeato',
     tagline: 'Hyperlocal commerce platform — designed, built and run solo',
     problem: 'Small local sellers need multi-tier pricing and trustworthy books without enterprise software costs.',
@@ -58,7 +54,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'tcs-analytics',
-    island: 'monument-valley',
     title: 'Client Analytics Dashboard',
     tagline: 'TCS · Assistant System Engineer · since Jan 2025',
     problem: 'Client relationship data was slow to retrieve and under-tested in delivery pipelines.',
@@ -72,7 +67,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'lossy-compression',
-    island: 'monument-valley',
     title: 'Lossy Image Compression',
     tagline: 'Smaller images, honest quality math',
     problem: 'Image payloads dominate page weight; naive compression destroys perceptual quality.',
@@ -87,7 +81,6 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'skin-zen',
-    island: 'monument-valley',
     title: 'Skin Zen',
     tagline: 'Deep learning dermatology assistant',
     problem: 'Acne care advice online is anecdotal; sufferers need classification grounded in vision models.',

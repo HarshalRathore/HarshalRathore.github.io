@@ -1,0 +1,40 @@
+/* Shared by the pond (home) and projects pages. The pond sets body background per scene. */
+html,
+body {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #1a1917;
+  color: #f6efe6;
+}
+body[data-tone="light"] {
+  color: #2a2622;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+nav {
+  position: fixed;
+  top: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  font-size: 13px;
+  z-index: 2;
+}
+nav a {
+  opacity: 0.5;
+  text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current="page"] {
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  nav {
+    gap: 18px;
+    top: 20px;
+  }
+}

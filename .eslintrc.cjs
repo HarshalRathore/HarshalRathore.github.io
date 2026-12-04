@@ -6,7 +6,7 @@ module.exports = {
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
   ],
-  env: { browser: true, es2020: true },
+  env: { browser: true, es2022: true },
   ignorePatterns: ['dist/', '_legacy-hugo-backup/'],
   rules: {
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

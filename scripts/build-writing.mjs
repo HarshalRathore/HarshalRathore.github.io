@@ -151,21 +151,25 @@ function convertToBody(text) {
   return { title: h1, body: out.join('\n') }
 }
 
-function renderPage(title, slug, body) {
+/** Shared page shell in the pond's palette: warm near-black, cream text, koi-red links, monospace. */
+function renderShell(title, canonical, inner) {
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href="/writing/${slug}/" />
+    <meta name="darkreader-lock" />
+    <link rel="canonical" href="${canonical}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>${escapeHtml(title)}</title>
     <style>
       body {
-        background: #0A1122;
-        color: #E7E3DC;
-        font-family: ui-sans-serif, system-ui;
+        background: #1a1917;
+        color: #f6efe6;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 15px;
+        line-height: 1.7;
         margin: 0;
-        padding: 0;
       }
       article {
         max-width: 72ch;
@@ -175,18 +179,21 @@ function renderPage(title, slug, body) {
       h1,
       h2,
       h3 {
-        font-family: Georgia, 'Times New Roman', serif;
-        color: #F3EDE2;
-        line-height: 1.15;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      h1 {
+        font-size: 1.4rem;
       }
       a {
-        color: #E8A05C;
+        color: #e86038;
+        text-underline-offset: 4px;
       }
       pre,
       code {
-        font-family: ui-monospace, Menlo, monospace;
-        background: #101A33;
-        border-radius: 8px;
+        font-family: inherit;
+        background: #26241f;
+        border-radius: 6px;
       }
       pre {
         padding: 1rem;
@@ -196,28 +203,54 @@ function renderPage(title, slug, body) {
         padding: 0.1rem 0.35rem;
       }
       .back {
-        color: #E8A05C;
+        color: inherit;
+        opacity: 0.6;
         text-decoration: none;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
       }
     </style>
   </head>
   <body>
     <article>
-      <p><a class="back" href="/">&#8592; Back to the Archipelago</a></p>
-${body}
+${inner}
     </article>
   </body>
 </html>
 `
 }
 
+function renderPage(title, slug, body) {
+  return renderShell(
+    title,
+    `/writing/${slug}/`,
+    `      <p><a class="back" href="/writing/">&#8592; writing</a></p>
+${body}`,
+  )
+}
+
+function renderIndex(posts) {
+  const items = posts
+    .map((p) => `        <li><a href="/writing/${p.slug}/">${escapeHtml(p.title)}</a></li>`)
+    .join('\n')
+  return renderShell(
+    'Writing · Harshal Rathore',
+    '/writing/',
+    `      <p><a class="back" href="/">&#8592; pond</a></p>
+      <h1>Writing</h1>
+      <ul>
+${items}
+      </ul>`,
+  )
+}
+
 let failures = 0
+const built = []
 for (const post of POSTS) {
   const src = resolve(SRC_DIR, post.file)
   const text = readFileSync(src, 'utf8')
   const { title, body } = convertToBody(text)
   const html = renderPage(title, post.slug, body)
+  built.push({ slug: post.slug, title })
   const dir = resolve(OUT_DIR, post.slug)
   mkdirSync(dir, { recursive: true })
   const dest = resolve(dir, 'index.html')
@@ -235,6 +268,8 @@ for (const post of POSTS) {
     )
   }
 }
+
+writeFileSync(resolve(OUT_DIR, 'index.html'), renderIndex(built))
 
 if (failures > 0) {
   process.exitCode = 1
