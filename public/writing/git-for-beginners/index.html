@@ -3,134 +3,218 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The git commands I use every day, and an SSH config for two GitHub accounts on one machine." />
     <meta name="darkreader-lock" />
-    <link rel="canonical" href="/writing/git-for-beginners/" />
+    <link rel="canonical" href="https://harshalrathore.github.io/writing/git-for-beginners/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Git for Beginners by Me</title>
+    <link rel="preload" href="/fonts/openmono-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/openmono.css" />
+    <title>Git for Beginners by Me · Harshal Rathore</title>
     <style>
+      :root {
+        --bg: #1a1917;
+        --ink: #f6efe6;
+        --koi: #e86038;
+        --soft: rgba(246, 239, 230, 0.88);
+        --muted: rgba(246, 239, 230, 0.55);
+        --faint: rgba(246, 239, 230, 0.52);
+        --rule: rgba(246, 239, 230, 0.1);
+      }
+      html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; }
       body {
-        background: #1a1917;
-        color: #f6efe6;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 15px;
-        line-height: 1.7;
         margin: 0;
+        font-family: OpenMono, ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 15px;
+        line-height: 1.65;
       }
-      article {
-        max-width: 72ch;
-        margin: 0 auto;
-        padding: 4rem 1.25rem;
-      }
-      h1,
-      h2,
-      h3 {
-        font-weight: 600;
-        line-height: 1.3;
-      }
-      h1 {
-        font-size: 1.4rem;
-      }
-      a {
-        color: #e86038;
-        text-underline-offset: 4px;
-      }
-      pre,
-      code {
-        font-family: inherit;
-        background: #26241f;
-        border-radius: 6px;
-      }
+      nav { display: flex; justify-content: center; gap: 32px; padding: 32px 20px 0; font-size: 13px; }
+      nav a { color: var(--ink); opacity: 0.5; text-decoration: none; }
+      nav a:hover, nav a[aria-current="page"] { opacity: 1; }
+      nav a.here { opacity: 0.85; }
+      main { max-width: 68ch; margin: 0 auto; padding: 48px 20px 96px; }
+      a { color: var(--koi); text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(232, 96, 56, 0.45); }
+      main a { overflow-wrap: anywhere; }
+      a:hover { text-decoration-color: var(--koi); }
+      a:focus-visible, summary:focus-visible, button:focus-visible { outline: 1px solid var(--koi); outline-offset: 3px; border-radius: 2px; }
+      .back { display: inline-block; margin-bottom: 24px; font-size: 13px; color: var(--muted); text-decoration: none; }
+      .back:hover { color: var(--koi); }
+      h1 { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 12px; }
+      h2 { font-size: 17px; font-weight: 700; line-height: 1.35; margin: 44px 0 14px; scroll-margin-top: 24px; }
+      h3 { font-size: 15px; font-weight: 700; line-height: 1.4; margin: 28px 0 10px; color: rgba(246, 239, 230, 0.94); }
+      p { margin: 0 0 16px; color: var(--soft); }
+      p b { color: var(--ink); }
+      p.q { margin-bottom: 6px; font-weight: 700; color: var(--ink); }
+      p + p.q { margin-top: 24px; }
+      p.note { font-style: italic; color: rgba(246, 239, 230, 0.72); border-left: 2px solid rgba(232, 96, 56, 0.55); padding-left: 12px; }
+      p:not(.note):not(.q):has(+ .code, + .figure) { margin-bottom: 6px; color: rgba(246, 239, 230, 0.94); }
+      p.note:has(+ .code, + .figure) { margin-bottom: 8px; }
+      .code + p, .figure + p { margin-top: 22px; }
+      ol.steps { margin: 0 0 18px; padding-left: 26px; color: var(--soft); }
+      ol.steps li { margin-bottom: 6px; padding-left: 4px; }
+      ol.steps li::marker { color: var(--muted); }
+      .meta { font-size: 13px; color: var(--muted); margin: 0 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+      .toc { margin: 0 0 32px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 3px; }
+      .toc summary { font-size: 13px; color: rgba(246, 239, 230, 0.65); cursor: pointer; user-select: none; }
+      .toc ol { margin: 12px 0 4px; padding-left: 24px; font-size: 13.5px; line-height: 1.75; }
+      .toc a { color: rgba(246, 239, 230, 0.78); text-decoration: none; }
+      .toc a:hover { color: var(--koi); text-decoration: underline; }
+      .code, .figure { position: relative; margin: 12px 0 22px; }
+      .code.one-line { margin: 8px 0 18px; }
       pre {
-        padding: 1rem;
-        overflow-x: auto;
+        margin: 0; padding: 26px 14px 12px; overflow-x: auto; font: inherit; font-size: 13.5px; line-height: 1.55;
+        background: rgba(246, 239, 230, 0.035); border: 1px solid var(--rule); border-left: 2px solid rgba(246, 239, 230, 0.22);
+        border-radius: 3px;
       }
-      code {
-        padding: 0.1rem 0.35rem;
+      .one-line pre { padding: 22px 14px 8px; }
+      pre.diagram { background: transparent; border: 1px dashed rgba(246, 239, 230, 0.15); line-height: 1.45; }
+      .comment { color: var(--muted); font-style: italic; }
+      .lang, .copy { position: absolute; top: 6px; right: 12px; font-size: 11px; line-height: 1.4; color: var(--faint); }
+      .copy { font: inherit; font-size: 11px; background: none; border: 0; padding: 0 2px; cursor: pointer; opacity: 0; }
+      .code:hover .copy, .copy:focus-visible { opacity: 1; }
+      .code:hover .lang:has(+ pre + .copy), .code:has(.copy:focus-visible) .lang { opacity: 0; }
+      .copy:hover { color: var(--koi); }
+      @media (hover: none), (pointer: coarse), (max-width: 640px) {
+        .copy { opacity: 1; }
+        .code:has(.copy) .lang, .code:hover .lang:has(+ pre + .copy), .code:has(.copy:focus-visible) .lang { opacity: 1; right: 64px; }
       }
-      .back {
-        color: inherit;
-        opacity: 0.6;
-        text-decoration: none;
-        font-size: 0.85rem;
+      .post-nav {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; margin-top: 56px; padding-top: 20px;
+        border-top: 1px solid var(--rule); font-size: 13px;
+      }
+      .post-nav > :last-child { justify-self: end; }
+      .post-nav a { color: rgba(246, 239, 230, 0.6); text-decoration: none; }
+      .post-nav a:hover { color: var(--koi); }
+      .intro { font-size: 14px; color: rgba(246, 239, 230, 0.6); margin: 0 0 36px; }
+      .posts { list-style: none; margin: 0; padding: 0; }
+      .posts li { display: grid; grid-template-columns: 11ch 1fr; column-gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule); }
+      .posts li:last-child { border-bottom: 1px solid var(--rule); }
+      .posts time { font-size: 13px; color: rgba(246, 239, 230, 0.5); font-variant-numeric: tabular-nums; padding-top: 1px; }
+      .posts a { font-weight: 700; color: var(--ink); text-decoration: none; }
+      .posts a:hover { color: var(--koi); text-decoration: underline; }
+      .posts p { font-size: 14px; line-height: 1.55; color: rgba(246, 239, 230, 0.68); margin: 4px 0 6px; }
+      .posts .tags { font-size: 12px; color: var(--faint); margin: 0; }
+      @media (max-width: 640px) {
+        nav { gap: 18px; padding-top: 20px; }
+        main { padding: 32px 16px 64px; }
+        .posts li { grid-template-columns: 1fr; row-gap: 4px; }
       }
     </style>
   </head>
   <body>
-    <article>
-      <p><a class="back" href="/writing/">&#8592; writing</a></p>
-      <h1>Git for Beginners by Me</h1>
-      <p>Set git user info (assuming that you are the only user of this System)</p>
-      <pre><code>git config --global user.name &lt;name&gt;
-git config --global user.email &lt;email&gt;</code></pre>
-      <p>User info for a certain Repository only</p>
-      <pre><code>git congig user.name &lt;name&gt;
-git config user.email &lt;email&gt;</code></pre>
-      <p>Initialize git before using git commands</p>
-      <pre><code>git init</code></pre>
-      <p>Add files on staging area to be committed/Save</p>
-      <pre><code>git add &lt;file_name&gt;
-git add . (stages all the files all together)</code></pre>
-      <p>See current git status</p>
-      <pre><code>git status</code></pre>
-      <p>Unstages file(s) from staging area</p>
-      <pre><code>git restore --staged &lt;file_name&gt; OR .</code></pre>
-      <p>Untrack a file/directory permanently from git</p>
-      <pre><code>git rm --cached &lt;file_name&gt;</code></pre>
-      <p>Untrack a file/directory temporarily from git</p>
-      <pre><code>git update-index --assume-unchanged path/to/file</code></pre>
-      <p>Track files which were set to Untrack temporarily in git</p>
-      <pre><code>git update-index --no-assume-unchanged path/to/file</code></pre>
-      <p>see the list of files set to Untrack temporarily in git</p>
-      <pre><code>git ls-files -v | grep "^h "</code></pre>
-      <p>git ls-files -v |? {$_ -cmatch '^h '}//Windows friendly</p>
-      <p>Restore deleted file(s) or reverse the Change in file to last commit.</p>
-      <p>git restore &lt;file_name&gt; OR . (Note that files to be restored should have been commited)</p>
-      <p>Create a Branch</p>
-      <pre><code>git branch &lt;name_of_branch&gt;</code></pre>
-      <p>Visit/Enter a Branch</p>
-      <pre><code>git checkout &lt;name_of_branch&gt;</code></pre>
-      <p>Visit a commit from logs</p>
-      <pre><code>git checkout &lt;SHA256_key_of_the_commit&gt;</code></pre>
-      <p>See logs of the branch</p>
-      <pre><code>git log</code></pre>
-      <p>To checkout the branch when creating it, use</p>
-      <pre><code>git checkout -b branchname &lt;sha1-of-commit or HEAD~3&gt;</code></pre>
-      <p>Note:- if you created a branch and committed some changes you can’t directly push it to remote, first you have to publish it and also set git to auto track it so you can use git push git pull directly.</p>
-      <p>git push -u origin &lt;branch&gt; (-u is short for –set-upstream)</p>
-      <p>Note:- You can only create a single PR from a same branch. For how to create more PR for the same repository if your previous PRs are still not merged click-here.</p>
-      <p>Merge branch</p>
-      <pre><code>git merge &lt;name_of_branch&gt;</code></pre>
-      <p>Delete a Branch</p>
-      <p>git branch -d &lt;name_of_branch&gt; (it’ll only work if branch to be deleted is already merged with master branch)</p>
-      <p>Force delete a Branch</p>
-      <p>git branch -D &lt;name_of_branch&gt;  (It’ll give error if you are in the branch while deleting it)</p>
-      <p>See all the files on staged area.</p>
-      <pre><code>git diff --name-only --cached</code></pre>
-      <p>See git index</p>
-      <pre><code>git ls-files</code></pre>
-      <p>see only modified files</p>
-      <pre><code>git ls-files -m</code></pre>
-      <p>Stage only modified files</p>
-      <pre><code>git add -u</code></pre>
-      <p>Commit only modified files</p>
-      <pre><code>git commmit -a</code></pre>
-      <p>See status of only tracking files in git</p>
-      <pre><code>git status -uno</code></pre>
-      <p>In case of multiple SSH Github account keys check which one is being used by default</p>
-      <pre><code>ssh -T git@github.com
+    <nav>
+      <a href="/">pond</a><a href="/projects/">projects</a><a href="/writing/" class="here">writing</a
+      ><a href="/resume/Harshal-Rathore-Resume.pdf">résumé</a>
+    </nav>
+    <main>
+<article>
+<a class="back" href="/writing/">← all writing</a>
+<h1>Git for Beginners by Me</h1>
+<p class="meta"><time datetime="2023-07-05">Jul 5, 2023</time> · 3 min read · git / version-control / github</p>
+
+<p>Set git user info (assuming that you are the only user of this System)</p>
+<div class="code"><span class="lang">sh</span><pre><code>git config --global user.name &lt;name&gt;
+git config --global user.email &lt;email&gt;</code></pre></div>
+<p>User info for a certain Repository only</p>
+<div class="code"><span class="lang">sh</span><pre><code>git config user.name &lt;name&gt;
+git config user.email &lt;email&gt;</code></pre></div>
+<p>Initialize git before using git commands</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git init</code></pre></div>
+<p>Add files on staging area to be committed/Save</p>
+<div class="code"><span class="lang">sh</span><pre><code>git add &lt;file_name&gt;
+git add .  <span class="comment"># stages all the files together</span></code></pre></div>
+<p>See current git status</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git status</code></pre></div>
+<p>Unstages file(s) from staging area</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git restore --staged &lt;file_name&gt; OR .</code></pre></div>
+<p>Untrack a file/directory permanently from git</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git rm --cached &lt;file_name&gt;</code></pre></div>
+<p>Untrack a file/directory temporarily from git</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git update-index --assume-unchanged path/to/file</code></pre></div>
+<p>Track files which were set to Untrack temporarily in git</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git update-index --no-assume-unchanged path/to/file</code></pre></div>
+<p>see the list of files set to Untrack temporarily in git</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git ls-files -v | grep "^h "</code></pre></div>
+<p>The same list on Windows PowerShell</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git ls-files -v |? {$_ -cmatch '^h '}</code></pre></div>
+<p>Restore deleted file(s) or reverse the Change in file to last commit. Files to be restored should have been committed.</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git restore &lt;file_name&gt; OR .</code></pre></div>
+<p>Create a Branch</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git branch &lt;name_of_branch&gt;</code></pre></div>
+<p>Visit/Enter a Branch</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git checkout &lt;name_of_branch&gt;</code></pre></div>
+<p>Visit a commit from logs</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git checkout &lt;SHA256_key_of_the_commit&gt;</code></pre></div>
+<p>See logs of the branch</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git log</code></pre></div>
+<p>To checkout the branch when creating it, use</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git checkout -b branchname &lt;sha1-of-commit or HEAD~3&gt;</code></pre></div>
+<p class="note">Note:- if you created a branch and committed some changes you can’t directly push it to remote, first you have to publish it and also set git to auto track it so you can use git push git pull directly.</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git push -u origin &lt;branch&gt;  <span class="comment"># -u is short for --set-upstream</span></code></pre></div>
+<p class="note">Note:- You can only create a single PR from a same branch.</p>
+<p>Merge branch</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git merge &lt;name_of_branch&gt;</code></pre></div>
+<p>Delete a Branch. It only works if the branch is already merged with the master branch.</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git branch -d &lt;name_of_branch&gt;</code></pre></div>
+<p>Force delete a Branch. It gives an error if you are on that branch while deleting it.</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git branch -D &lt;name_of_branch&gt;</code></pre></div>
+<p>See all the files on staged area.</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git diff --name-only --cached</code></pre></div>
+<p>See git index</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git ls-files</code></pre></div>
+<p>see only modified files</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git ls-files -m</code></pre></div>
+<p>Stage only modified files</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git add -u</code></pre></div>
+<p>Commit only modified files</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git commit -a</code></pre></div>
+<p>See status of only tracking files in git</p>
+<div class="code one-line"><span class="lang">sh</span><pre><code>git status -uno</code></pre></div>
+<p>In case of multiple SSH Github account keys check which one is being used by default</p>
+<div class="code"><span class="lang">sh</span><pre><code>ssh -T git@github.com
 &gt;&gt;&gt; Hi, HarshalRathore
 ssh -T git@college.github.com
-&gt;&gt;&gt; Hi, HarshalRathore007</code></pre>
-      <p>For using multiple SSH keys associated with different github account</p>
-      <p>Create a ~/.ssh/config file</p>
-      <pre><code>Host college.github.com
+&gt;&gt;&gt; Hi, HarshalRathore007</code></pre></div>
+<p>For using multiple SSH keys associated with different github account</p>
+<p>Create a ~/.ssh/config file</p>
+<div class="code"><span class="lang">ssh config</span><pre><code>Host college.github.com
   HostName github.com
   PreferredAuthentications publickey
-  IdentityFile ~/.ssh/id_ed25519_harshal24ai017</code></pre>
-      <p>Host github.com HostName github.com PreferredAuthentications publickey IdentityFile ~/.ssh/id_ed25519_harshalrathore2014</p>
-      <p>Host ec2-13-234-110-107.ap-south-1.compute.amazonaws.com HostName ec2-13-234-110-107.ap-south-1.compute.amazonaws.com IdentityFile ~/harshal/newkeypair.pem User ec2-user</p>
-      <p>So when you want to Clone college id repo replace git@github.com…. to git@college.github.com… and everything will work like same. pushing will not give error</p>
-      <p>Git Cheat Sheet</p>
-    </article>
+  IdentityFile ~/.ssh/id_ed25519_harshal24ai017
+
+Host github.com
+  HostName github.com
+  PreferredAuthentications publickey
+  IdentityFile ~/.ssh/id_ed25519_harshalrathore2014
+
+Host ec2-13-234-110-107.ap-south-1.compute.amazonaws.com
+  HostName ec2-13-234-110-107.ap-south-1.compute.amazonaws.com
+  IdentityFile ~/harshal/newkeypair.pem
+  User ec2-user</code></pre></div>
+<p>So when you want to Clone college id repo replace git@github.com…. to git@college.github.com… and everything will work like same. pushing will not give error</p>
+<footer class="post-nav">
+<a href="/writing/linux-shell-guide/">← older</a>
+<a href="#">↑ top</a>
+<a href="/writing/linked-lists/">newer →</a>
+</footer>
+</article>
+    </main>
+    <script>
+      for (const pre of document.querySelectorAll('.code pre')) {
+        const button = Object.assign(document.createElement('button'), { type: 'button', className: 'copy', textContent: 'copy' })
+        button.setAttribute('aria-label', 'Copy code')
+        let reset = 0
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pre.innerText)
+            button.textContent = 'copied'
+          } catch {
+            button.textContent = 'failed'
+          }
+          clearTimeout(reset)
+          reset = setTimeout(() => (button.textContent = 'copy'), 1500)
+        })
+        pre.after(button)
+      }
+    </script>
   </body>
 </html>

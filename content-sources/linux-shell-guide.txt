@@ -63,7 +63,7 @@ list lot of information about non-hidden files and directories
 
 1
 
-la -l
+ls -l
 
 list above info for hidden files and directories too
 
@@ -193,7 +193,7 @@ cat <file1> >> <file2>
 
 “>” operator will overwrite the existing data
 
-“»” operator will append data
+“>>” operator will append data
 
 bash text editor for editing files in CLI format. there are others too
 
@@ -273,17 +273,21 @@ find the exact package
 
 apt search --names--only ___
 
-Install .deb files
+Install .deb files, then fix missing dependencies
 
 1
+2
 
 sudo dpkg -i /path/to/.deb/file
+sudo apt-get install -f
 
-sudo apt-get install -f 
+see package details and dependencies
 
-apt-cache showpkg/show package-name 
+1
+2
 
-apt-cache depends package-name 
+apt-cache showpkg package-name
+apt-cache depends package-name
 
 see package info
 
@@ -347,15 +351,17 @@ sudo modprobe -r btusb && sudo modprobe btusb
 
 Instll/Add PPA repository
 
-sudo add-apt-repository ppa:dr-akulavich/lighttable // adds repository link to /etc/apt/source.list
-
 1
+2
+3
 
+sudo add-apt-repository ppa:dr-akulavich/lighttable  # adds repository link to /etc/apt/source.list
 sudo apt-get update
-
-sudo apt-get install lighttable-installer // installing the software
+sudo apt-get install lighttable-installer  # installing the software
 
 Remove PPA repository and link
+
+1
 
 listppa.sh
 
@@ -381,13 +387,13 @@ sudo dd bs=4M if=Downloads/endeavouros-2021.08.27-x86_64.iso of=/dev/sdb conv=fd
 
 Set-up ssh key for connecting to git
 
-eval ssh-agent``
-
 1
 2
+3
 
+eval "$(ssh-agent -s)"
 chmod 400 <private_key_file>
-ssh-add ~/.ssh/<private_key_file>**>> /dev/null 2>&1**
+ssh-add ~/.ssh/<private_key_file> > /dev/null 2>&1
 
 https://stackoverflow.com/questions/10508843/what-is-dev-null-21
 
@@ -435,16 +441,32 @@ fc-list
     
   
 
-do adduser NAME or useradd NAME whichever is present in your system.
+Create the user with adduser or useradd, whichever is present in your system, then set a password for NAME.
 
-then set password for NAME with passwd NAME
+1
+2
 
-Give sudo privileges to NAME
+useradd NAME
+passwd NAME
 
-To give sudo rights to a user you can add him to group wheel . Wheel is group for users who want every system administrator privileges. you can add a user to group wheel with gpasswd -a NAME wheel , notice to give users of wheel group root privileges in /etc/sudoers (always edit /etc/sudoers with sudo visudo to avoid Error(s) ) file otherwise even if you add users to wheel group they will not be able to use sudo. add this line %wheel ALL=(ALL) ALL for wheel group users in /etc/sudoers.
+Give Sudo Privileges to NAME
 
-Or you can custom give a user root privilages like by adding this line
+To give sudo rights to a user you can add him to group wheel. Wheel is the group for users who get every system administrator privilege.
 
-USER_NAME ALL=(ALL) ALL to /etc/sudoers if you choose to do this then you don’t need to add NAME to wheel group.
+1
 
-but the first approach is recommended.
+gpasswd -a NAME wheel
+
+Users of the wheel group also need root privileges in /etc/sudoers, otherwise even if you add users to wheel group they will not be able to use sudo. Always edit /etc/sudoers with sudo visudo to avoid errors, and add this line for wheel group users:
+
+1
+
+%wheel ALL=(ALL) ALL
+
+Or you can give a single user root privileges by adding this line to /etc/sudoers. If you choose to do this then you don’t need to add NAME to wheel group.
+
+1
+
+USER_NAME ALL=(ALL) ALL
+
+But the first approach is recommended.

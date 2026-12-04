@@ -2,7 +2,7 @@
 html,
 body {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: OpenMono, ui-monospace, SFMono-Regular, Menlo, monospace;
   background: #1a1917;
   color: #f6efe6;
 }

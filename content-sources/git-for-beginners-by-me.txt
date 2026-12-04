@@ -62,7 +62,7 @@ User info for a certain Repository only
 1
 2
 
-git congig user.name <name>
+git config user.name <name>
 git config user.email <email>
 
 Initialize git before using git commands
@@ -77,7 +77,7 @@ Add files on staging area to be committed/Save
 2
 
 git add <file_name>
-git add . (stages all the files all together)
+git add .  # stages all the files together
 
 See current git status
 
@@ -115,11 +115,17 @@ see the list of files set to Untrack temporarily in git
 
 git ls-files -v | grep "^h "
 
-git ls-files -v |? {$_ -cmatch '^h '}//Windows friendly
+The same list on Windows PowerShell
 
-Restore deleted file(s) or reverse the Change in file to last commit.
+1
 
-git restore <file_name> OR . (Note that files to be restored should have been commited)
+git ls-files -v |? {$_ -cmatch '^h '}
+
+Restore deleted file(s) or reverse the Change in file to last commit. Files to be restored should have been committed.
+
+1
+
+git restore <file_name> OR .
 
 Create a Branch
 
@@ -153,9 +159,11 @@ git checkout -b branchname <sha1-of-commit or HEAD~3>
 
 Note:- if you created a branch and committed some changes you can’t directly push it to remote, first you have to publish it and also set git to auto track it so you can use git push git pull directly.
 
-git push -u origin <branch> (-u is short for –set-upstream)
+1
 
-Note:- You can only create a single PR from a same branch. For how to create more PR for the same repository if your previous PRs are still not merged click-here.
+git push -u origin <branch>  # -u is short for --set-upstream
+
+Note:- You can only create a single PR from a same branch.
 
 Merge branch
 
@@ -163,13 +171,17 @@ Merge branch
 
 git merge <name_of_branch>
 
-Delete a Branch
+Delete a Branch. It only works if the branch is already merged with the master branch.
 
-git branch -d <name_of_branch> (it’ll only work if branch to be deleted is already merged with master branch)
+1
 
-Force delete a Branch
+git branch -d <name_of_branch>
 
-git branch -D <name_of_branch>  (It’ll give error if you are in the branch while deleting it)
+Force delete a Branch. It gives an error if you are on that branch while deleting it.
+
+1
+
+git branch -D <name_of_branch>
 
 See all the files on staged area.
 
@@ -199,7 +211,7 @@ Commit only modified files
 
 1
 
-git commmit -a
+git commit -a
 
 See status of only tracking files in git
 

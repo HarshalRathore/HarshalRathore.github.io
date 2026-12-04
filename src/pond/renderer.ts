@@ -259,7 +259,7 @@ export class Renderer {
   private palette: Palette = DARK;
   private styles = new Map<number, string>();
   private markingCache = new Map<number, Markings>();
-  private fontFamily = "ui-monospace, SFMono-Regular, Menlo, monospace";
+  private fontFamily = "OpenMono, ui-monospace, SFMono-Regular, Menlo, monospace";
   private energy = new Float32Array(0);
   private energyTmp = new Float32Array(0);
   private cellGlyph = new Uint16Array(0);

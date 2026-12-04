@@ -1,0 +1,22 @@
+/* OpenMono (the OpenCode font), SIL OFL 1.1, see OpenMono-OFL.txt. Latin subset. */
+@font-face {
+  font-family: OpenMono;
+  src: url(/fonts/openmono-regular-latin.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: OpenMono;
+  src: url(/fonts/openmono-bold-latin.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: OpenMono;
+  src: url(/fonts/openmono-italic-latin.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}

@@ -303,6 +303,7 @@ Check if the list is empty. If it is, there’s nothing to delete.
 Update the head pointer to point to the next node.
 
 Free the memory allocated to the deleted node.
+
 Here’s an example implementation in C++:
 
  1
@@ -1180,6 +1181,7 @@ void deleteFirstNode(Node** head) {
 }
 
 Deletion of the Last Node:
+
 To delete the last node of a circular linked list, follow these steps:
 
 Check if the list is empty. If it is, there’s nothing to delete.
@@ -1236,7 +1238,8 @@ void deleteLastNode(Node** head) {
     delete lastNode;
 }
 
-3. Deletion of a Node in the Middle:
+Deletion of a Node in the Middle:
+
 To delete a node in the middle of a circular linked list, follow these steps:
 
 Check if the list is empty. If it is, there’s nothing to delete.

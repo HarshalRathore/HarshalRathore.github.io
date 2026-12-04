@@ -28,6 +28,8 @@ The pond engine started as a port of [daoho.dev](https://www.daoho.dev/)'s koi p
 
 Vite, TypeScript strict, no framework.
 
+Text uses [OpenMono](https://github.com/anomalyco/openmono), the OpenCode font (SIL OFL 1.1), self-hosted as a Latin subset in `public/fonts/`.
+
 ```bash
 npm ci
 npm run dev        # local dev server
